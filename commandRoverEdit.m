@@ -18,11 +18,16 @@ clc;
 %t1 = tcpip('172.31.172.77',25001);
 %t1.ByteOrder = 'littleEndian';
 
-speedLimits = 0.75; % Max speed of motors, should adjust to better fit test environment
+speedLimits = 0.50; % Max speed of motors, should adjust to better fit test environment
 preciseMovement = 0.0025; % Variable to change step changes to Movement to align with object
 stopWidth = 180; % Change to reflect where object fills as much of the camera screen as possible given rover
 forkPosDown = 0;
 forkPosUp = 1;
+
+dcmLeft.Speed = 0;
+dcmRight.Speed = 0;
+start(dcmLeft);
+start(dcmRight);
 writePosition(s, forkPosDown);
 
 % Initialize the HuskyLens data
@@ -81,7 +86,7 @@ while whileEnabled == 1 % Change 100 to value that allows for all tasks to prefo
         dcmRight.Speed = 0;
     end
     pause(0.1);
-    if tic > 120
+    if toc(beginningTime) > 120
         whileEnabled = 0;
         break;
     end
